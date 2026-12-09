@@ -6,7 +6,7 @@ import Grid from "@mui/material/Grid";
 const Views = () => {
 	return (
 		<Grid>
-			First Live push
+			Git Work flow love push
 		</Grid>
 	)
 };
