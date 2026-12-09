@@ -7,6 +7,7 @@ import Hero from '@/components/Hero.jsx';
 import MarqueeBand from '@/components/MarqueeBand.jsx';
 import AboutSection from '@/components/AboutSection.jsx';
 import ExperienceSection from '@/components/ExperienceSection.jsx';
+import EducationSection from '@/components/EducationSection.jsx';
 import ContactSection from '@/components/ContactSection.jsx';
 import Footer from '@/components/Footer.jsx';
 
@@ -21,6 +22,7 @@ const Views = () => {
 				<MarqueeBand />
 				<AboutSection />
 				<ExperienceSection />
+				<EducationSection />
 				<ContactSection />
 			</Box>
 			<Footer />

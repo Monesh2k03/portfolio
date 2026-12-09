@@ -38,6 +38,7 @@ const personalData = {
 		{ id: 'home', label: 'HOME', href: '#home' },
 		{ id: 'about', label: 'ABOUT', href: '#about' },
 		{ id: 'experience', label: 'EXPERIENCE', href: '#experience' },
+		{ id: 'education', label: 'EDUCATION', href: '#education' },
 		{ id: 'contact', label: 'CONTACT', href: '#contact' }
 	],
 	marqueeItems: [
@@ -106,23 +107,24 @@ const personalData = {
 	education: [
 		{
 			qualification: 'B.E. Mechanical Engineering',
-			institution: 'Pallavan College of Engineering',
-			location: 'Kanchipuram',
-			period: '2021 — 2024',
-			result: 'CGPA: 7.8'
+			institution: 'Pallavan College of Engineering, Kanchipuram',
+			board: 'Anna University',
+			completionYear: '2024',
+			result: '78%'
 		},
 		{
-			qualification: 'Diploma in Mechanical Engineering',
-			institution: 'Kanchipuram',
-			period: '2018 — 2021',
+			qualification: 'Diploma in Mechanical Engineering (DME)',
+			institution: 'Bhaktavatsalam Polytechnic College, Kanchipuram',
+			board: 'DOTE',
+			completionYear: '2021',
 			result: '95%'
 		},
 		{
 			qualification: 'SSLC',
-			institution: 'CSI Higher Secondary School',
-			location: 'Arakkonam',
-			period: '2017 — 2018',
-			result: '89% (439/500)'
+			institution: 'C.S.I Central Higher Secondary School, Arakkonam',
+			board: 'State Board',
+			completionYear: '2018',
+			result: '89%'
 		}
 	],
 	training: [

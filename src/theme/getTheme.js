@@ -3,55 +3,55 @@ import { createTheme } from '@mui/material/styles';
 const themeColorSets = {
 	dark: {
 		primary: {
-			main: '#ff8b67',
-			light: '#ffb394',
-			dark: '#dc6845',
-			contrastText: '#24130e'
+			main: '#aaa0ff',
+			light: '#c4beff',
+			dark: '#8275e8',
+			contrastText: '#17152b'
 		},
 		secondary: {
-			main: '#e7838c',
-			light: '#f2a6ad',
-			dark: '#c95f6a',
-			contrastText: '#ffffff'
+			main: '#79e2db',
+			light: '#a0f1eb',
+			dark: '#4abbb4',
+			contrastText: '#102424'
 		},
 		background: {
-			default: '#101518',
-			paper: '#171f22'
+			default: '#101321',
+			paper: '#191d30'
 		},
 		text: {
-			primary: '#f5f3ed',
-			secondary: '#a9b0ad'
+			primary: '#f4f4fc',
+			secondary: '#adb2cb'
 		},
-		divider: 'rgba(245, 243, 237, 0.13)',
-		cardBorder: 'rgba(245, 243, 237, 0.12)',
-		dialogBackground: '#171f22',
-		dialogBorder: 'rgba(245, 243, 237, 0.13)'
+		divider: '#353a57',
+		cardBorder: '#353a57',
+		dialogBackground: '#191d30',
+		dialogBorder: '#353a57'
 	},
 	light: {
 		primary: {
-			main: '#bd5436',
-			light: '#d57354',
-			dark: '#963f28',
+			main: '#5b48d6',
+			light: '#7967e8',
+			dark: '#4332ae',
 			contrastText: '#ffffff'
 		},
 		secondary: {
-			main: '#6959a5',
-			light: '#8475bf',
-			dark: '#514284',
+			main: '#087e8b',
+			light: '#2798a5',
+			dark: '#05626c',
 			contrastText: '#ffffff'
 		},
 		background: {
-			default: '#f4f3ef',
-			paper: '#ffffff'
+			default: '#f5f2ec',
+			paper: '#fffdfa'
 		},
 		text: {
-			primary: '#252a27',
-			secondary: '#68706b'
+			primary: '#201b31',
+			secondary: '#716b7e'
 		},
-		divider: '#dddcd6',
-		cardBorder: '#dddcd6',
-		dialogBackground: '#ffffff',
-		dialogBorder: '#dddcd6'
+		divider: '#e3dfea',
+		cardBorder: '#e3dfea',
+		dialogBackground: '#fffdfa',
+		dialogBorder: '#e3dfea'
 	}
 };
 
@@ -70,14 +70,14 @@ const getTheme = (mode = 'dark') => {
 			divider: themeColors.divider
 		},
 		typography: {
-			fontFamily: 'Inter, Arial, sans-serif',
+			fontFamily: '"Manrope", Arial, sans-serif',
 			htmlFontSize: 16,
-			h1: { fontWeight: 900, letterSpacing: '-0.05em' },
-			h2: { fontWeight: 900, letterSpacing: '-0.04em' },
-			h3: { fontWeight: 800, letterSpacing: '-0.03em' },
-			h4: { fontWeight: 700 },
-			h5: { fontWeight: 700 },
-			h6: { fontWeight: 700 },
+			h1: { fontFamily: 'Outfit, Manrope, sans-serif', fontWeight: 900, letterSpacing: '-0.05em' },
+			h2: { fontFamily: 'Outfit, Manrope, sans-serif', fontWeight: 900, letterSpacing: '-0.04em' },
+			h3: { fontFamily: 'Outfit, Manrope, sans-serif', fontWeight: 800, letterSpacing: '-0.03em' },
+			h4: { fontFamily: 'Outfit, Manrope, sans-serif', fontWeight: 700 },
+			h5: { fontFamily: 'Outfit, Manrope, sans-serif', fontWeight: 700 },
+			h6: { fontFamily: 'Outfit, Manrope, sans-serif', fontWeight: 700 },
 			body1: { fontWeight: 400, lineHeight: 1.75 },
 			body2: { fontWeight: 400, lineHeight: 1.65 },
 			button: {

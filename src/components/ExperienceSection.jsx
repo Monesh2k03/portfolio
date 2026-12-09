@@ -9,8 +9,31 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Our includes
 import personalData from '@/constants/personalData.js';
+import { skillColors, skillIcons } from '@/constants/skillPresentation.js';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const updateSkillTilePointer = (event) => {
+	if (event.pointerType === 'touch') {
+		return;
+	}
+
+	const bounds = event.currentTarget.getBoundingClientRect();
+	const x = (event.clientX - bounds.left) / bounds.width;
+	const y = (event.clientY - bounds.top) / bounds.height;
+
+	event.currentTarget.style.setProperty('--pointer-x', `${x * 100}%`);
+	event.currentTarget.style.setProperty('--pointer-y', `${y * 100}%`);
+	event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * 3}deg`);
+	event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * 3}deg`);
+};
+
+const resetSkillTilePointer = (event) => {
+	event.currentTarget.style.removeProperty('--pointer-x');
+	event.currentTarget.style.removeProperty('--pointer-y');
+	event.currentTarget.style.removeProperty('--tilt-x');
+	event.currentTarget.style.removeProperty('--tilt-y');
+};
 
 // Main component
 const ExperienceSection = () => {
@@ -35,7 +58,7 @@ const ExperienceSection = () => {
 						trigger: '.experience-timeline',
 						start: 'top 72%',
 						end: 'bottom 68%',
-						scrub: 0.7
+						scrub: true
 					}
 				}
 			);
@@ -43,18 +66,15 @@ const ExperienceSection = () => {
 			gsap.utils.toArray('.timeline-card').forEach((timelineCard) => {
 				gsap.fromTo(
 					timelineCard,
-					{ x: -40, y: 30, opacity: 0, rotateY: -3, transformPerspective: 900 },
+					{ opacity: 0 },
 					{
-						x: 0,
-						y: 0,
 						opacity: 1,
-						rotateY: 0,
 						ease: 'none',
 						scrollTrigger: {
 							trigger: timelineCard,
 							start: 'top 90%',
 							end: 'top 58%',
-							scrub: 0.75
+							scrub: true
 						}
 					}
 				);
@@ -73,17 +93,33 @@ const ExperienceSection = () => {
 							trigger: detailCard,
 							start: 'top 92%',
 							end: 'top 64%',
-							scrub: 0.8
+							scrub: true
 						}
 					}
 				);
 			});
+
+			gsap.fromTo(
+				'.skill-tile',
+				{ opacity: 0 },
+				{
+					opacity: 1,
+					stagger: 0.035,
+					ease: 'none',
+					scrollTrigger: {
+						trigger: '.skills-showcase',
+						start: 'top 88%',
+						end: 'bottom 60%',
+						scrub: true
+					}
+				}
+			);
 		}, sectionRef);
 
 		return () => context.revert();
 	}, []);
 
-	// Render work history, skills, education, and training from the profile data.
+	// Render work history, skills, and training from the profile data.
 	return (
 		<Box
 			component="section"
@@ -99,7 +135,7 @@ const ExperienceSection = () => {
 						sx={{ alignItems: 'center' }}
 					>
 						<Box className="eyebrow-line" />
-						<Typography>02 // EXPERIENCE &amp; EDUCATION</Typography>
+						<Typography>02 // EXPERIENCE</Typography>
 					</Stack>
 					<Typography component="h2" className="section-heading">
 						CAREER <span>&amp; BACKGROUND.</span>
@@ -168,58 +204,58 @@ const ExperienceSection = () => {
 					</Grid>
 
 					<Grid size={{ xs: 12, lg: 5 }}>
-						<Stack spacing={2.5} className="resume-details">
+						<Stack spacing={2.5} className="resume-details skills-showcase">
+							<Box className="skills-board-intro">
+								<Typography className="skills-board-kicker">
+									CAPABILITY MAP / 01
+								</Typography>
+								<Typography component="h3" className="skills-board-title">
+									From interface to API.
+								</Typography>
+							</Box>
+
 							{personalData.skills.map((group) => (
 								<Box
 									key={group.category}
 									className="stack-group-card resume-detail-card"
 								>
-									<Typography className="stack-category">
-										{group.category}
-									</Typography>
 									<Stack
 										direction="row"
-										spacing={1}
-										useFlexGap
-										sx={{ flexWrap: 'wrap' }}
+										className="skill-category-heading"
+										sx={{ alignItems: 'center', justifyContent: 'space-between' }}
 									>
-										{group.items.map((skill) => (
-											<Box key={skill} className="stack-pill">
-												{skill}
-											</Box>
-										))}
+										<Typography className="stack-category">
+											{group.category}
+										</Typography>
+										<Typography className="skill-count">
+											{String(group.items.length).padStart(2, '0')} SKILLS
+										</Typography>
 									</Stack>
+									<Box component="ul" className="skills-grid">
+										{group.items.map((skill) => {
+											const SkillIcon = skillIcons[skill];
+
+											return (
+												<Box
+													component="li"
+													key={skill}
+													className={`skill-tile${skill.length > 22 ? ' skill-tile-wide' : ''}`}
+													style={{ '--skill-color': skillColors[skill] }}
+													onPointerMove={updateSkillTilePointer}
+													onPointerLeave={resetSkillTilePointer}
+												>
+													<Box className="skill-icon-shell" aria-hidden="true">
+														<SkillIcon fontSize="small" />
+													</Box>
+													<Typography component="span" className="skill-name">
+														{skill}
+													</Typography>
+												</Box>
+											);
+										})}
+									</Box>
 								</Box>
 							))}
-
-							<Box className="stack-group-card resume-detail-card">
-								<Typography className="stack-category">EDUCATION</Typography>
-								<Stack spacing={2}>
-									{personalData.education.map((item) => (
-										<Box key={item.qualification} className="education-item">
-											<Stack
-												direction="row"
-												spacing={1}
-												sx={{ justifyContent: 'space-between' }}
-											>
-												<Typography className="education-qualification">
-													{item.qualification}
-												</Typography>
-												<Typography className="education-period">
-													{item.period}
-												</Typography>
-											</Stack>
-											<Typography className="education-institution">
-												{item.institution}
-												{item.location ? ` · ${item.location}` : ''}
-											</Typography>
-											<Typography className="education-result">
-												{item.result}
-											</Typography>
-										</Box>
-									))}
-								</Stack>
-							</Box>
 
 							{personalData.training.map((item) => (
 								<Box
@@ -243,6 +279,7 @@ const ExperienceSection = () => {
 						</Stack>
 					</Grid>
 				</Grid>
+
 			</Container>
 		</Box>
 	);

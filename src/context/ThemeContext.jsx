@@ -52,7 +52,7 @@ export function ThemeProviderContext({ children }) {
 
 		const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 		if (themeColorMeta) {
-			themeColorMeta.setAttribute('content', mode === 'dark' ? '#101518' : '#f4f3ef');
+			themeColorMeta.setAttribute('content', mode === 'dark' ? '#101321' : '#f5f2ec');
 		}
 	}, [mode, themePreference]);
 

@@ -19,7 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Shared smooth-scroll context
 const SmoothScrollContext = createContext(null);
 
-const sectionIds = ['home', 'about', 'experience', 'contact'];
+const sectionIds = ['home', 'about', 'experience', 'education', 'contact'];
 
 // Main provider
 export function SmoothScrollProvider({ children }) {
@@ -39,10 +39,10 @@ export function SmoothScrollProvider({ children }) {
 		}
 
 		const lenis = new Lenis({
-			lerp: 0.085,
+			lerp: 0.15,
 			smoothWheel: true,
-			wheelMultiplier: 0.95,
-			touchMultiplier: 1.4
+			wheelMultiplier: 1,
+			touchMultiplier: 1.2
 		});
 
 		lenisRef.current = lenis;
@@ -96,7 +96,7 @@ export function SmoothScrollProvider({ children }) {
 		if (lenis) {
 			lenis.scrollTo(target, {
 				offset: -24,
-				duration: 1.35,
+				duration: 1.05,
 				...options
 			});
 			return;
@@ -105,13 +105,19 @@ export function SmoothScrollProvider({ children }) {
 		if (typeof target === 'string') {
 			const element = document.querySelector(target);
 			if (element) {
-				element.scrollIntoView({ behavior: 'smooth' });
+				const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+					? 'auto'
+					: 'smooth';
+				element.scrollIntoView({ behavior });
 			}
 			return;
 		}
 
 		if (typeof target === 'number') {
-			window.scrollTo({ top: target, behavior: 'smooth' });
+			const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+				? 'auto'
+				: 'smooth';
+			window.scrollTo({ top: target, behavior });
 		}
 	}, []);
 
