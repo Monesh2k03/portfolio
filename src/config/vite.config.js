@@ -42,20 +42,12 @@ export default defineConfig({
 	},
 
 	build: {
-		outDir: '../../dist',
+		outDir: path.resolve(__dirname, '../../dist'),
 		emptyOutDir: true,
 		assetsDir: 'assets',
 		sourcemap: false,
-		minify: 'esbuild',
-		cssMinify: 'esbuild',
+		minify: 'oxc',
+		cssMinify: 'lightningcss',
 		reportCompressedSize: true,
-
-		rollupOptions: {
-			output: {
-				manualChunks: {
-					vendor: ['react', 'react-dom'],
-				},
-			},
-		},
 	},
 })
