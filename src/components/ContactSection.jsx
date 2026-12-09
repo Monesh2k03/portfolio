@@ -93,7 +93,7 @@ const ContactSection = () => {
 						sx={{ alignItems: 'center' }}
 					>
 						<Box className="eyebrow-line" />
-						<Typography>03 // CONTACT</Typography>
+						<Typography>04 // CONTACT</Typography>
 					</Stack>
 
 					<Typography component="h2" className="contact-headline">

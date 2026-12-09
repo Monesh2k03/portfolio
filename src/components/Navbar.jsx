@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 // MUI components
 import {
@@ -33,11 +33,19 @@ const themeIconComponents = {
 const Navbar = () => {
 	// States
 	const [drawerOpen, setDrawerOpen] = useState(false);
+	const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 48);
 
 	// Our hooks
 	const { activeSection, progressBarRef, scrollTo } = useSmoothScroll();
 	const { mode, themePreference, cycleThemePreference } = useThemeMode();
 	const ThemePreferenceIcon = themeIconComponents[themePreference];
+
+	useEffect(() => {
+		const handleScroll = () => setIsScrolled(window.scrollY > 48);
+
+		window.addEventListener('scroll', handleScroll, { passive: true });
+		return () => window.removeEventListener('scroll', handleScroll);
+	}, []);
 
 	// Close the mobile menu and scroll to the requested section.
 	const handleNavigate = (href) => {
@@ -53,7 +61,10 @@ const Navbar = () => {
 					<Box className="scroll-progress-bar" ref={progressBarRef} />
 				</Box>
 
-				<Container maxWidth="xl" className="hud-header-container">
+				<Container
+					maxWidth="xl"
+					className={`hud-header-container${isScrolled ? ' is-scrolled' : ''}`}
+				>
 					<Stack
 						direction="row"
 						className="hero-header"
@@ -128,8 +139,10 @@ const Navbar = () => {
 				anchor="right"
 				open={drawerOpen}
 				onClose={() => setDrawerOpen(false)}
-				PaperProps={{
-					className: 'mobile-nav-drawer'
+				slotProps={{
+					paper: {
+						className: 'mobile-nav-drawer'
+					}
 				}}
 			>
 				<Stack
