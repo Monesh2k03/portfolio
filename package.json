@@ -1,0 +1,41 @@
+{
+	"name": "devsphere",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"engines": {
+		"node": "26.14.0"
+	},
+	"scripts": {
+		"dev": "vite --config src/config/vite.config.js",
+		"build": "vite build --config src/config/vite.config.js",
+		"lint": "eslint . --config src/config/eslint.config.js --format stylish --max-warnings 0 && node -e \"console.log('\\x1b[32m✔ ESLint: 0 errors and 0 warnings. All checks passed!\\x1b[0m')\"",
+		"lint:watch": "chokidar \"src/**/*.{js,jsx}\" -c \"npm run lint\" --polling",
+		"start": "concurrently \"npm run dev\" \"npm run lint:watch\""
+	},
+	"dependencies": {
+		"@emotion/react": "^11.14.0",
+		"@emotion/styled": "^11.14.1",
+		"@fontsource/inter": "^5.3.1",
+		"@mui/icons-material": "^9.6.0",
+		"@mui/material": "^9.6.0",
+		"@mui/x-date-pickers": "^9.19.0",
+		"dayjs": "^1.11.23",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.0",
+		"chokidar-cli": "^3.0.0",
+		"concurrently": "^10.1.0",
+		"eslint": "^10.15.0",
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"eslint-plugin-react-refresh": "^0.5.8",
+		"globals": "^17.14.0",
+		"vite": "^8.4.0",
+		"vite-plugin-compression": "^0.5.1"
+	}
+}
