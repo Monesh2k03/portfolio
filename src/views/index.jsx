@@ -1,14 +1,31 @@
+// MUI components
+import { Box } from '@mui/material';
 
-// MUI
-// MUI Components
-import Grid from "@mui/material/Grid";
+// Our includes
+import Navbar from '@/components/Navbar.jsx';
+import Hero from '@/components/Hero.jsx';
+import MarqueeBand from '@/components/MarqueeBand.jsx';
+import AboutSection from '@/components/AboutSection.jsx';
+import ExperienceSection from '@/components/ExperienceSection.jsx';
+import ContactSection from '@/components/ContactSection.jsx';
+import Footer from '@/components/Footer.jsx';
 
+// Main component
 const Views = () => {
+	// Render the page sections in their intended scroll order.
 	return (
-		<Grid>
-			Git Work flow love push
-		</Grid>
-	)
+		<Box className="portfolio-shell">
+			<Navbar />
+			<Box component="main">
+				<Hero />
+				<MarqueeBand />
+				<AboutSection />
+				<ExperienceSection />
+				<ContactSection />
+			</Box>
+			<Footer />
+		</Box>
+	);
 };
 
 export default Views;

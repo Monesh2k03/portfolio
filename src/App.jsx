@@ -1,10 +1,12 @@
 // Styles
 import '@/assets/css/style.css';
 
-// Our's Includes
+// Our includes
 import Views from '@/views/index.jsx';
 
+// Main component
 const App = () => {
+	// Render the complete portfolio view.
 	return (
 		<Views />
 	);

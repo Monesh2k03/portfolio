@@ -1,11 +1,11 @@
 
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import compression from 'vite-plugin-compression'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import compression from 'vite-plugin-compression';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -17,7 +17,7 @@ export default defineConfig({
 			algorithm: 'gzip',
 			ext: '.gz',
 			threshold: 1024,
-			deleteOriginFile: false,
+			deleteOriginFile: false
 		}),
 
 		// Brotli compression
@@ -25,20 +25,20 @@ export default defineConfig({
 			algorithm: 'brotliCompress',
 			ext: '.br',
 			threshold: 1024,
-			deleteOriginFile: false,
-		}),
+			deleteOriginFile: false
+		})
 	],
 
 	resolve: {
 		alias: {
-			'@': path.resolve(__dirname, '..'),
-		},
+			'@': path.resolve(__dirname, '..')
+		}
 	},
 
 	server: {
 		host: '0.0.0.0',
 		port: 3000,
-		strictPort: true,
+		strictPort: true
 	},
 
 	build: {
@@ -48,6 +48,6 @@ export default defineConfig({
 		sourcemap: false,
 		minify: 'oxc',
 		cssMinify: 'lightningcss',
-		reportCompressedSize: true,
-	},
-})
+		reportCompressedSize: true
+	}
+});

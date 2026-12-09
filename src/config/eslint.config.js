@@ -1,9 +1,9 @@
 
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import { defineConfig, globalIgnores } from 'eslint/config'
+import js from '@eslint/js';
+import globals from 'globals';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
 	// Global ignores
@@ -15,7 +15,7 @@ export default defineConfig([
 		extends: [
 			js.configs.recommended,
 			reactHooks.configs.flat.recommended,
-			reactRefresh.configs.vite,
+			reactRefresh.configs.vite
 		],
 
 		rules: {
@@ -32,8 +32,8 @@ export default defineConfig([
 					args: 'all',
 					argsIgnorePattern: '^_',
 					caughtErrors: 'all',
-					ignoreRestSiblings: true,
-				},
+					ignoreRestSiblings: true
+				}
 			],
 			'no-undef': 'error',
 
@@ -81,24 +81,30 @@ export default defineConfig([
 				{
 					max: 1500,
 					skipBlankLines: true,
-					skipComments: true,
-				},
+					skipComments: true
+				}
 			],
+
+			// ==========================================
+			// Formatting
+			// ==========================================
+			'semi': ['error', 'always'],
+			'comma-dangle': ['error', 'never'],
 
 			// ==========================================
 			// React Hooks
 			// ==========================================
 			'react-hooks/rules-of-hooks': 'error',
-			'react-hooks/exhaustive-deps': 'error',
+			'react-hooks/exhaustive-deps': 'error'
 		},
 
 		languageOptions: {
 			parserOptions: {
 				ecmaFeatures: {
-					jsx: true,
-				},
-			},
-		},
+					jsx: true
+				}
+			}
+		}
 	},
 
 	// Browser environment
@@ -106,16 +112,16 @@ export default defineConfig([
 		files: ['src/**/*.{js,jsx}'],
 		ignores: ['src/config/**'],
 		languageOptions: {
-			globals: globals.browser,
-		},
+			globals: globals.browser
+		}
 	},
 
 	// Node.js environment for configuration files
 	{
 		files: ['src/config/**/*.{js,jsx}'],
 		languageOptions: {
-			globals: globals.node,
-		},
-	},
-])
+			globals: globals.node
+		}
+	}
+]);
 
