@@ -6,7 +6,7 @@ import Grid from "@mui/material/Grid";
 const Views = () => {
 	return (
 		<Grid>
-			Views
+			Monesh
 		</Grid>
 	)
 };
